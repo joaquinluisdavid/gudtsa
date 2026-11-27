@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import { useState, type MouseEvent } from 'react'
 
 type MenuFilter = 'All' | 'Iced' | 'Hot'
@@ -7,6 +9,8 @@ const navigation = [
   { label: 'The menu', href: '#menu' },
   { label: 'Our story', href: '#story' },
 ]
+
+const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 const menuItems: {
   name: string
@@ -51,7 +55,7 @@ const shopItems = [
     detail: 'Bright citrus tea blend · 30g',
     price: '₱420',
     category: 'Blends' as const,
-    image: '/images/gudtsa-calamansi-tin.png',
+    image: assetPath('images/gudtsa-calamansi-tin.png'),
     tone: 'product-citrus',
   },
   {
@@ -59,7 +63,7 @@ const shopItems = [
     detail: 'Toasty cacao tea blend · 30g',
     price: '₱450',
     category: 'Blends' as const,
-    image: '/images/gudtsa-cacao-tin.png',
+    image: assetPath('images/gudtsa-cacao-tin.png'),
     tone: 'product-cacao',
   },
   {
@@ -67,7 +71,7 @@ const shopItems = [
     detail: 'Smooth green tea blend · 30g',
     price: '₱460',
     category: 'Blends' as const,
-    image: '/images/gudtsa-avocado-tin.png',
+    image: assetPath('images/gudtsa-avocado-tin.png'),
     tone: 'product-avocado',
   },
   {
@@ -75,7 +79,7 @@ const shopItems = [
     detail: 'Three local-inspired blends',
     price: '₱1,180',
     category: 'Bundles' as const,
-    image: '/images/gudtsa-afternoon-trio.png',
+    image: assetPath('images/gudtsa-afternoon-trio.png'),
     tone: 'product-bundle',
   },
 ]
@@ -201,7 +205,7 @@ function App() {
           onClick={(event) => scrollToSection(event, '#top')}
         >
           <img
-            src="/images/gudtsa-calligraphy-logo.png"
+            src={assetPath('images/gudtsa-calligraphy-logo.png')}
             alt="Gudtsâ Tea Blends"
           />
         </a>
@@ -370,7 +374,7 @@ function App() {
               preload="auto"
               aria-label="Green tea swirling in a Gudtsâ cup"
             >
-              <source src="/videos/green-tea-swirling.mp4" type="video/mp4" />
+              <source src={assetPath('videos/green-tea-swirling.mp4')} type="video/mp4" />
             </video>
           </div>
           <div className="hero-copy">
@@ -488,7 +492,7 @@ function App() {
             </div>
             <figure className="menu-art">
               <img
-                src="/images/gudtsa-cup.png"
+                src={assetPath('images/gudtsa-cup.png')}
                 alt="Gudtsâ tea cup with a local leaf illustration"
                 loading="lazy"
               />
@@ -537,7 +541,7 @@ function App() {
           <div>
             <img
               className="footer-wordmark"
-              src="/images/gudtsa-calligraphy-logo.png"
+              src={assetPath('images/gudtsa-calligraphy-logo.png')}
               alt="Gudtsâ Tea Blends"
             />
             <p>A little love for tea.</p>
